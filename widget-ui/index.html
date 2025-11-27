@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FocusSense AI — Widget</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="widget" role="application" aria-label="FocusSense widget">
+    <header class="header">
+      <div class="brand">
+        <img src="assets/icons/icon-timer.svg" class="brand-icon" alt="FocusSense logo" />
+        <div>
+          <div class="title">FocusSense AI <span class="badge">AI</span></div>
+          <div class="subtitle">Behavioral productivity assistant for Zoho Cliq</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="openSettings" title="Settings" aria-label="Settings">
+        <img src="assets/icons/icon-settings.svg" alt="settings" />
+      </button>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left: Timer / Ring -->
+      <section class="panel timer-panel" aria-live="polite">
+        <div class="ring-wrap">
+          <svg class="progress-ring" width="220" height="220" viewBox="0 0 120 120" role="img" aria-label="Focus timer">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" x2="1">
+                <stop offset="0%" stop-color="#2F80ED"/>
+                <stop offset="100%" stop-color="#00BFA6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="48" fill="#f6fbff"></circle>
+            <circle class="ring" cx="60" cy="60" r="48" stroke="url(#ringGrad)" stroke-width="8" fill="transparent"
+                    stroke-linecap="round" transform="rotate(-90 60 60)"></circle>
+            <g class="timer-text" transform="translate(60,60)">
+              <text id="timeText" text-anchor="middle" alignment-baseline="middle" class="time-large">25:00</text>
+              <text id="timeLabel" y="18" text-anchor="middle" class="time-small">Focus Timer</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="timer-controls">
+          <div class="primary-actions">
+            <button id="startBtn" class="btn primary">▶ Start 25m</button>
+            <button id="pauseBtn" class="btn ghost">⏸ Pause</button>
+          </div>
+          <div class="quick-actions">
+            <button class="btn mini" data-mins="15">15m</button>
+            <button class="btn mini" data-mins="25">25m</button>
+            <button class="btn mini" data-mins="50">50m</button>
+            <button id="endBtn" class="btn ghost">⏹ End</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Meter, Explain, Stats -->
+      <aside class="panel side-panel">
+        <div class="meter-card" role="region" aria-label="Distraction meter">
+          <div class="meter-header">
+            <div>
+              <div class="meter-title">Distraction Level</div>
+              <div id="meterText" class="meter-sub">Slightly distracted</div>
+            </div>
+            <button id="whyBtn" class="why-btn" aria-label="Why am I distracted?">Why?</button>
+          </div>
+
+          <div class="meter-bar-wrap" title="Distraction score">
+            <div class="meter-bar-bg">
+              <div id="meterFill" class="meter-fill" style="width:0%"></div>
+            </div>
+            <div class="meter-score"><span id="meterScore">0</span>/100</div>
+          </div>
+
+          <div id="explainBox" class="explain-box" hidden>
+            <div class="explain-row"><span class="explain-key">Messages</span><span id="expMessages" class="explain-value">0</span></div>
+            <div class="explain-row"><span class="explain-key">Mentions</span><span id="expMentions" class="explain-value">0</span></div>
+            <div class="explain-row"><span class="explain-key">Channel switches</span><span id="expSwitches" class="explain-value">0</span></div>
+            <div class="explain-tip">Tip: Try muting low-priority channels or start a focus session.</div>
+          </div>
+        </div>
+
+        <div class="stats-card">
+          <div class="stat-row">
+            <img src="assets/icons/icon-flame.svg" alt="streak" class="stat-icon" />
+            <div>
+              <div class="stat-label">Streak</div>
+              <div id="streakText" class="stat-value">🔥 3 days</div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div>
+              <div class="stat-label">Today Focus</div>
+              <div id="todayText" class="stat-value">85 min</div>
+            </div>
+            <div>
+              <div class="stat-label">Spikes</div>
+              <div id="spikesText" class="stat-value">3</div>
+            </div>
+          </div>
+
+          <div class="gauge">
+            <div class="gauge-title">Weekly Productivity</div>
+            <div class="gauge-value" id="gaugeValue">78</div>
+            <div class="gauge-sub">High</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">Protect Focus • Reduce Noise</div>
+      <div class="footer-right"><button id="demoSpike" class="btn tiny">Simulate Spike</button></div>
+    </footer>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+:root{
+  --bg: #F7F9FB;
+  --card: #ffffff;
+  --text: #101828;
+  --muted: #667085;
+  --primary1: #2F80ED;
+  --primary2: #00BFA6;
+  --danger: #FF6B6B;
+  --glass: rgba(16,24,40,0.04);
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(16,24,40,0.08);
+}
+
+*{box-sizing:border-box;font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+
+body{
+  background: var(--bg);
+  margin:16px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:var(--text);
+}
+
+/* Widget container */
+.widget{
+  max-width:820px;
+  margin:auto;
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), #fff);
+  border-radius:16px;
+  box-shadow: var(--shadow);
+  padding:18px;
+  border:1px solid rgba(16,24,40,0.03);
+}
+
+/* Header */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.brand{display:flex;gap:10px;align-items:center}
+.brand-icon{width:44px;height:44px}
+.title{font-weight:600;font-size:16px;line-height:1}
+.subtitle{font-size:12px;color:var(--muted)}
+.badge{background:#E7F0FF;color:var(--primary1);padding:4px 8px;border-radius:12px;font-size:11px;margin-left:8px}
+
+/* Layout */
+.main-grid{
+  display:grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap:16px;
+}
+
+/* Panels */
+.panel{background:var(--card);border-radius:12px;padding:14px;box-shadow: 0 6px 18px rgba(16,24,40,0.03)}
+.timer-panel{display:flex;flex-direction:column;align-items:center;gap:8px}
+.side-panel{display:flex;flex-direction:column;gap:12px}
+
+/* Progress ring */
+.ring-wrap{display:flex;align-items:center;justify-content:center}
+.progress-ring{display:block}
+.ring-bg{fill:#f6fbff}
+.ring{stroke-linecap:round;stroke-dasharray: 302; stroke-dashoffset: 302; transition: stroke-dashoffset 600ms ease-out;}
+
+/* Timer text */
+.time-large{font-size:20px;fill:#fff;font-weight:700}
+.time-small{font-size:11px;fill:rgba(255,255,255,0.95)}
+
+/* Timer controls */
+.timer-controls{width:100%}
+.primary-actions{display:flex;gap:10px;margin-top:12px}
+.btn{border:0;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;transition:transform .08s ease;background:var(--primary1);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(16,24,40,0.06)}
+.btn.mini{padding:6px 8px;font-weight:600;background:#fff;border:1px solid rgba(16,24,40,0.05);font-size:13px}
+.btn.tiny{padding:6px 8px;border-radius:8px;font-size:12px}
+
+/* Meter card */
+.meter-card{display:flex;flex-direction:column;gap:10px;padding:12px}
+.meter-header{display:flex;justify-content:space-between;align-items:flex-start}
+.meter-title{font-weight:600}
+.meter-sub{font-size:13px;color:var(--muted)}
+.why-btn{background:transparent;border:1px dashed rgba(16,24,40,0.06);padding:6px 8px;border-radius:8px;font-size:12px;cursor:pointer}
+
+/* Meter bar */
+.meter-bar-wrap{display:flex;align-items:center;gap:8px}
+.meter-bar-bg{flex:1;height:12px;background:#eef3ff;border-radius:8px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+.meter-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary1),var(--primary2));transition:width 450ms ease}
+.meter-score{width:54px;text-align:right;font-weight:700;color:var(--muted)}
+
+/* Explain box */
+.explain-box{margin-top:8px;border-radius:10px;padding:8px;background:var(--glass);font-size:13px}
+.explain-row{display:flex;justify-content:space-between;padding:6px 0}
+.explain-key{color:var(--muted)}
+.explain-tip{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Stats card */
+.stats-card{display:flex;flex-direction:column;gap:12px;padding:12px}
+.stat-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stat-icon{width:28px;height:28px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-weight:700}
+
+/* Gauge */
+.gauge{text-align:center;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fbfeff,#fff)}
+.gauge-title{font-size:12px;color:var(--muted)}
+.gauge-value{font-weight:800;font-size:20px;color:var(--primary1)}
+.gauge-sub{font-size:12px;color:var(--muted)}
+
+/* Footer */
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:13px}
+
+/* Small responsive */
+@media (max-width:860px){
+  .main-grid{grid-template-columns:1fr;gap:12px}
+  .progress-ring{width:200px;height:200px}
+}
